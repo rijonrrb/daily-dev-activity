@@ -1,0 +1,39 @@
+name: Refresh upstream release catalog
+on:
+  schedule:
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/releases.yml'
+permissions:
+  contents: write
+concurrency:
+  group: upstream-catalog
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify release-selection logic
+        run: python3 -m unittest discover -s tests -v
+      - name: Read official upstream releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/refresh.py
+      - name: Publish real changes only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add catalog/releases.json
+          if git diff --cached --quiet; then
+            echo 'No release data changed.'
+          else
+            git commit -m 'chore(catalog): update verified upstream releases [automated]'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
