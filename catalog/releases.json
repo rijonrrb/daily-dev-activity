@@ -1,0 +1,37 @@
+{
+  "Bun": {
+    "published": "2026-12-18T22:02:22Z",
+    "release": "https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0",
+    "version": "bun-v1.5.0"
+  },
+  "Composer": {
+    "published": "2026-12-09T16:17:00Z",
+    "release": "https://github.com/composer/composer/releases/tag/2.11.4",
+    "version": "2.11.4"
+  },
+  "Laravel": {
+    "published": "2026-12-22T15:25:24Z",
+    "release": "https://github.com/laravel/framework/releases/tag/v13.49.0",
+    "version": "v13.49.0"
+  },
+  "Node.js LTS": {
+    "published": "2026-12-17",
+    "release": "https://nodejs.org/en/blog/release/v26.15.1",
+    "version": "v26.15.1"
+  },
+  "Rust": {
+    "published": "2026-11-27T19:31:41Z",
+    "release": "https://github.com/rust-lang/rust/releases/tag/1.100.1",
+    "version": "1.100.1"
+  },
+  "Tauri": {
+    "published": "2026-12-12T22:29:09Z",
+    "release": "https://github.com/tauri-apps/tauri/releases/tag/tauri-v2.13.1",
+    "version": "tauri-v2.13.1"
+  },
+  "TypeScript": {
+    "published": "2026-12-17T21:13:38Z",
+    "release": "https://github.com/microsoft/TypeScript/releases/tag/v7.1.2",
+    "version": "v7.1.2"
+  }
+}
